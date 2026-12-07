@@ -41,7 +41,10 @@
         # gs is added explicitly: the service probes `gs --version` itself, and
         # the pdfcropmargins wrapper only exposes gs to its own children.
         makeWrapperArgs = [
-          "--prefix PATH : ${pkgs.lib.makeBinPath [pdfcropmargins pkgs.ghostscript]}"
+          "--prefix"
+          "PATH"
+          ":"
+          (pkgs.lib.makeBinPath [pdfcropmargins pkgs.ghostscript])
         ];
 
         # tests run via uv (need extra PATH/sandbox setup)

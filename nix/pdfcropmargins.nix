@@ -27,7 +27,10 @@ buildPythonApplication {
 
   # ghostscript / pdftoppm are invoked at runtime for bounding-box detection.
   makeWrapperArgs = [
-    "--prefix PATH : ${lib.makeBinPath [ghostscript poppler-utils]}"
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [ghostscript poppler-utils])
   ];
 
   pythonImportsCheck = ["pdfCropMargins"];
