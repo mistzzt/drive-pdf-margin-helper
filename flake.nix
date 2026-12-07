@@ -15,8 +15,9 @@
 
     pkgsFor = system: nixpkgs.legacyPackages.${system};
 
+    # python314Packages.ghostscript is the Python binding; the wrapper needs the gs binary.
     pdfcropmarginsFor = pkgs:
-      pkgs.python314Packages.callPackage ./nix/pdfcropmargins.nix {};
+      pkgs.python314Packages.callPackage ./nix/pdfcropmargins.nix {inherit (pkgs) ghostscript;};
 
     scribeCropFor = pkgs: let
       pdfcropmargins = pdfcropmarginsFor pkgs;
